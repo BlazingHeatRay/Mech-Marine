@@ -58,16 +58,19 @@ Make a new one after every change to the game: the packed file is a copy and doe
 | `js/graphics/menu-colony.js` | The wrecked, spinning colony on the left of the title menu, and its debris. |
 | `js/graphics/menu-scenery.js` | Puts the menu's space scene together: stars, marine, planet, wrecked colony, warship. |
 | `js/ui/list-menu.js` | The up/down menu used on the title, settings and controls screens. |
-| `js/graphics/jungle-backdrop.js` | The night jungle behind jungle rooms (sky, moon, parallax trees, fires). |
+| `js/graphics/jungle-backdrop.js` | The night jungle behind jungle rooms (remade Dec 20): sky, moon and moonbeams, four parallax layers (far ridge, mid jungle, near jungle, huge near trees), mist, fires with soft glows. Also the shared `PixBuf`, `seeded`, `drawGlow` and `flame` helpers. |
 | `js/graphics/hive-bunker.js` | The Hive Bunker look: honeycomb steel plates, amber resin, egg cells, acid, and the hive background (girders, pipes, cocoons). |
 | `js/world/mechanisms.js` | Moving platforms, breakable walls, hidden areas and pickups. |
 | `js/data/levels.js` | **All level data**: every room's map and where its door gaps lead. |
 | `js/world/room-builder.js` | Turns a text map into a grid of tiles the game can use, and works out each door gap's side (wall, ceiling or floor). |
-| `js/graphics/terrain.js` | Paints a room's ground, grass, rocks and vines once into an image. |
+| `js/graphics/terrain.js` | Paints a room's ground, grass, rocks and vines once into an image. Jungle rock texture (Dec 20): patches of blue-grey and brown, darker grey mottling, faint strata, rocks set into the rock, thin cracks, worn uneven edges and corners of different roundness (`ROCK`, `rockCol()`, `erode()`). |
+| `js/graphics/flora.js` | Plants on jungle ground (Dec 20), grown from the tile grid: swaying grass and large ferns that bend as the marine and bugs pass, hanging vines, bushes, ferns, roots, burnt stalks near fire, short tufts in front of the marine, large shrubs, vines trailing a few tiles down grassy cliff faces, vines hanging from the grass down over the ground blocks below (fading into the dark rock), vines that loop down and back up into the grass, all vines thick and thorny, vines snaking across cave back walls, fireflies and falling leaves. Settings in `FLORA`, colours in `FL_COL`. Bioluminescence (Dec 20): plants glow blue and green (grass and fern tips, vine pods, specks in bushes, shrubs and trees); pink is only for the blue and pink glowing mushrooms on cave floors (`FL_COL.bio`, `FL_COL.shroom`).  Damage (Dec 20): plasma hits char nearby plants and burn away the ones right under the hit (`Flora.burn()`); claw slashes cut grass and ferns to stubs and sever vines (`Flora.cut()`). |
+| `js/graphics/foreground.js` | The layer in front of the level (Dec 20): tall dark grass (scrolls 1.18×), large shrubs (1.3×) and tree trunks (1.5×). Grass and shrubs only rise where the bottom of the screen is solid ground outdoors; trees only cross outdoors; all fade in front of the marine, bugs and platforms. Settings in `FORE`. |
 | `js/physics/collision.js` | How the marine bumps into walls, floors and ceilings. |
 | `js/world/camera.js` | The camera: follows the marine, or locks onto an elevator, cargo pad or arena while the screen edges hold him in. |
+| `js/world/room-cache.js` | Paints the rooms next door early (a few ms per frame), warms a room up while the screen is black, and frees old room pictures to stay inside a memory budget. |
 | `js/world/decals.js` | Claw marks: three gouges left in walls, floors and ceilings where a claw attack strikes terrain. Numbers in `CLAW`. |
-| `js/graphics/trees.js` | The big jungle trees you can place in levels. |
+| `js/graphics/trees.js` | The big jungle trees you can place in levels (`T`), remade Dec 20 from Amazon trees: kapok (plank buttresses, umbrella crown), Brazil nut (tall bare column), strangler fig (root lattice, aerial roots), walking palm (stilt roots) and cecropia (candelabra branches, umbrella leaves). Their light comes from glowing blue or green veins in the bark, branches and roots (a separate light image added with a slow pulse). |
 | `js/graphics/canopy.js` | The dark canopy and vines hanging in front over the top of open-sky jungle rooms. |
 | `js/graphics/marine-sprite.js` | Draws and animates the marine from about 40 armour plates with ink outlines; the claw attack's timing and hit box. |
 | `js/physics/player-movement.js` | Running, jumping, wall jumps, the dash — one step at a time. |
@@ -76,12 +79,17 @@ Make a new one after every change to the game: the packed file is a copy and doe
 | `js/weapons/kinetic-guns.js` | The double-barrel shotgun and the belt-fed machine gun: firing, pellets and bullets, damage falloff with distance, the break-open reload, ejecting casings. Numbers in `GUNS`. |
 | `js/weapons/weapons.js` | The arsenal: which gun is out, switching (Q, 1/2/3, mouse wheel, SWAP on phones), and the weapon panel in the HUD. |
 | `js/graphics/plate-painter.js` | The brushes that paint enemies out of plates, in the marine's style. |
+| `js/graphics/drop-pod.js` | The marine's drop pod behind the start of the campaign, and the harmless fires around it (scenery only). |
 | `js/enemies/hive-warrior-sprite.js` | The hive bugs' look and animations: Warrior (claws), Gunner (red blasters) and Wasp (wings, flies). Each frame is painted once, then reused. |
-| `js/enemies/enemies.js` | Enemy behaviour (patrol, spot the marine, shoot, fly, get hurt, die) and the Enemy Test room's displays. |
+| `js/enemies/hive-mind.js` | What the bugs do together (Dec 21): shared alert, attack turns, spacing, flanking, the knight's command. Numbers in `MIND`. |
+| `js/enemies/enemies.js` | How each bug behaves: senses, flinching, wind-ups, hunting (`huntWarrior`, `huntGunner`, `huntKnight`, `fly`), fire; and the test room's signs, labels and screen. Numbers in `ENEMY` and `BUGS`. |
 | `js/world/health.js` | The marine's health and shield: taking hits (shield first), shield recharge, going down, and the health pickups dead bugs sometimes drop. Numbers in `VITALS`, `SHIELD`, `DROPS`. |
+| `js/enemies/tyrant-sprite.js` | The Hive Tyrant boss's look and animations. |
+| `js/enemies/tyrant.js` | What the Hive Tyrant does: its attacks (cannons, missiles, tail), getting angry, dying, its health bar. Numbers in `TYRANT`. |
+| `js/world/keys.js` | The key a boss drops and the locked doors keys open (`lock` on a door in `levels.js`). |
 | `js/scenes/scene-manager.js` | Keeps track of which screen is showing. |
 | `js/ui/hud.js` | Room name, power-cell counter, centre messages, and the health and shield bars (top left) during a level. |
-| `js/scenes/menu-scenes.js` | Title menu, Settings and Controls screens. |
+| `js/scenes/menu-scenes.js` | Title menu, Settings and Controls screens, and the pause menu (`PauseMenu`). |
 | `js/scenes/game-scene.js` | Playing a level: ties rooms, the marine, platforms, pickups and the camera together. Also checkpoints and saving (`activateCheckpoint`, `save`, `restore`). |
 | `js/graphics/crt.js` | The green retro-monitor effect on top of everything. |
 | `js/main.js` | Starts on the title menu and runs the loop: update 60 times a second, then draw. |
@@ -145,6 +153,16 @@ runs **while a file is loading** can only use things from files listed **above**
   through, and it can replace the room's edge tiles. Shots fly out through it, and claws, scorch and wall grip ignore it
   (`rockAt()` in `js/physics/collision.js`). Keep it 8+ open rows above anywhere he can stand; if he does reach it, he
   glides to a stop under it (`SKYSOFT`, `SKYEASE` in `js/physics/tuning.js`).
+- **Change the jungle plants** (Dec 20): `FLORA` at the top of `js/graphics/flora.js` (how many tufts, large ferns, bushes,
+  ferns and vines; burn range near fire; foreground spacing and scroll speed; how the grass springs back; firefly
+  density). Colours: `FL_COL`. Backdrop layer colours: `JUNGLE` in `js/graphics/jungle-backdrop.js`. Foreground grass, shrubs and trees: `FORE` in
+  `js/graphics/foreground.js` (scroll speed `k`, spacing `gap`, see-through amount `fade`, colours `col`).
+- **Change the version number on the title menu:** `GAME_VERSION` in `js/core/constants.js`.
+- **Change how room pictures are kept and painted early:** `ROOMCACHE` at the top of `js/world/room-cache.js`
+  (`budget` = most picture pixels kept, `slice` / `fadeSlice` = milliseconds of painting per frame, `nearer` = how much
+  nearer a door must be before its room may push out another room next door, `slow` / `spare` = when painting rests).
+  Early painting runs once per picture shown (`FrameClock` in `js/core/constants.js`). Rooms are painted in
+  pieces by `bakeJob()` in `js/graphics/terrain.js` (`BAKE_PIECE` sets the piece sizes); `bakeRoom()` paints one all at once.
 - **Change the canopy over open-sky rooms:** colours, `BAND` and `VINE_GAP` at the top of `js/graphics/canopy.js`. It
   hangs wherever a jungle room's top row is `!` with open air under it.
 - **Ceiling corners:** a jump that clips a ceiling corner by up to `CORNER` (8) pixels slides around it (`tuning.js`).
