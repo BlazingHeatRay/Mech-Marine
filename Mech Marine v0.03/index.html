@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mech Marine – Engine Prototype</title>
+<meta name="claude:search" content="A playable 2D metroidvania prototype in the browser. Play as a pixel-art power-armoured marine in angular green armour with a glowing red visor, a spiked jetpack with jump jets and rear dash jets, a forearm-mounted energy rifle aimed in eight directions with the arrow keys, three claws that slide out for up, down and forward slashes, a bigger dash attack, and a jet-powered ground slam, a health bar and a self-recharging shield at the top left, health pickups dropped by the hive bugs he fights, with heavy synthesized jet and landing sounds; run, jump and walk through gaps in the walls between rooms. Level one is four connected rooms with vine-covered walls to climb, moving ferries and elevators, breakable walls hiding secret rooms, power cells, a wall-grip upgrade checkpoints that save your progress, and a long warzone battlefield, set in a burning jungle warzone at night with tracer fire, layered parallax jungle with mist and moonbeams, swaying grass, large ferns and thick thorny vines that bend as you pass, alien bioluminescent plants, blue and pink glowing cave mushrooms, fireflies, foreground grass, shrubs and trees, placed palms and rainforest giants, muted blue-grey ground with dark-rimmed grass, chunky rocks, caves with glow-worms and ground that fades into darkness. Optional on-screen touch buttons for phones. Retro pixel title menu with a green CRT filter: a ghostly see-through marine with a glowing red eye watches over a planet, between a wrecked spinning colony and a battleship.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+/* Kept in the page itself so it works even if css/style.css can't be found (see #boot below). */
+#rot,#boot{display:none}
+#boot.show,#boot.plain{display:block;position:fixed;inset:0;margin:0;padding:12vh 8vw;background:#05080c;color:#7dff8f;font:18px/1.7 monospace;text-align:center}
+</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+  MECH MARINE — page shell.
+  The game is drawn on the <canvas> below. The JavaScript files are plain scripts that share
+  global names (for example "ctx" from screen.js is used by every drawing file), so the ORDER
+  below matters: a file can only use things from files listed above it when it first loads.
+  See README.md for a map of all the files.
+-->
+<canvas id="c" width="960" height="540"></canvas>
+<div id="rot">Turn your phone sideways to play</div>
+<!-- Shown only when the game could not start: the page was opened without the folders next to it. -->
+<div id="boot"><b>MECH MARINE can't find its other files.</b><br><br>If you opened this from inside a zip, right-click the zip, choose "Extract All", then open index.html from the extracted folder.<br><br>If you were sent only this page, ask for the single-file version of the game.</div>
+<noscript><div id="boot" class="plain"><b>MECH MARINE needs a web browser.</b><br><br>This is only a preview. Open the file in Chrome, Edge, Firefox or Safari to play.</div></noscript>
+
+<!-- Core: numbers, helpers, saved settings -->
+<script src="js/core/constants.js"></script>
+<script src="js/physics/tuning.js"></script>
+<script src="js/core/settings.js"></script>
+<script src="js/graphics/palettes.js"></script>
+
+<!-- Sound and controls -->
+<script src="js/audio/music.js"></script>
+<script src="js/audio/sfx.js"></script>
+<script src="js/input/keyboard-mouse.js"></script>
+<script src="js/input/touch.js"></script>
+
+<!-- Drawing basics and menu art -->
+<script src="js/graphics/screen.js"></script>
+<script src="js/graphics/pixel-art.js"></script>
+<script src="js/graphics/menu-planet.js"></script>
+<script src="js/graphics/menu-warship.js"></script>
+<script src="js/graphics/menu-marine.js"></script>
+<script src="js/graphics/menu-colony.js"></script>
+<script src="js/graphics/menu-scenery.js"></script>
+<script src="js/ui/list-menu.js"></script>
+<script src="js/graphics/jungle-backdrop.js"></script>
+<script src="js/graphics/hive-bunker.js"></script>
+
+<!-- Levels: data, mechanisms, building, terrain, collision, camera -->
+<script src="js/world/mechanisms.js"></script>
+<script src="js/data/levels.js"></script>
+<script src="js/world/room-builder.js"></script>
+<script src="js/graphics/terrain.js"></script>
+<script src="js/graphics/flora.js"></script>
+<script src="js/graphics/foreground.js"></script>
+<script src="js/physics/collision.js"></script>
+<script src="js/world/camera.js"></script>
+<script src="js/world/room-cache.js"></script>
+<script src="js/world/decals.js"></script>
+
+<!-- The marine and the trees -->
+<script src="js/graphics/trees.js"></script>
+<script src="js/graphics/canopy.js"></script>
+<script src="js/graphics/marine-sprite.js"></script>
+<script src="js/physics/player-movement.js"></script>
+<script src="js/weapons/energy-rifle.js"></script>
+<script src="js/world/casings.js"></script>
+<script src="js/weapons/kinetic-guns.js"></script>
+<script src="js/weapons/weapons.js"></script>
+
+<!-- Enemies -->
+<script src="js/graphics/plate-painter.js"></script>
+<script src="js/graphics/drop-pod.js"></script>
+<script src="js/graphics/bunker-gate.js"></script>
+<script src="js/graphics/bunker-works.js"></script>
+<script src="js/enemies/jungle-camo.js"></script>
+<script src="js/enemies/hive-warrior-sprite.js"></script>
+<script src="js/enemies/bomber-sprite.js"></script>
+<script src="js/enemies/hive-mind.js"></script>
+<script src="js/enemies/enemies.js"></script>
+<script src="js/enemies/bomber.js"></script>
+<script src="js/enemies/tyrant-sprite.js"></script>
+<script src="js/enemies/tyrant.js"></script>
+<script src="js/world/health.js"></script>
+<script src="js/world/keys.js"></script>
+
+<!-- Screens (scenes) and the HUD -->
+<script src="js/scenes/scene-manager.js"></script>
+<script src="js/ui/hud.js"></script>
+<script src="js/scenes/menu-scenes.js"></script>
+<script src="js/scenes/game-scene.js"></script>
+<script src="js/graphics/crt.js"></script>
+
+<!-- Start the game -->
+<script src="js/main.js"></script>
+<script>if (!window.gameStarted) document.getElementById("boot").className = "show";</script>
+</body>
+</html>
+
+</body></html>
